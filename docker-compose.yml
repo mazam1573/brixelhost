@@ -1,0 +1,16 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: brixelhost
+      MYSQL_USER: brixel
+      MYSQL_PASSWORD: brixel
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - brixel_mysql:/var/lib/mysql
+
+volumes:
+  brixel_mysql:
